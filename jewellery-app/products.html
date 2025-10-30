@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soni Jewellers | Products</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --gold: #d4af37;
+      --white: #ffffff;
+      --bg: #fafafa;
+      --text: #222;
+      --shadow: rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* ===== Navbar ===== */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      background: var(--white);
+      box-shadow: 0 2px 10px var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo img {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+    }
+
+    .logo span {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-links a.active,
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .icons i {
+      font-size: 1.4rem;
+      margin-left: 10px;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .menu-icon {
+      display: none;
+    }
+
+    /* ===== Page Header ===== */
+    .page-header {
+      text-align: center;
+      padding: 40px 20px 20px;
+      background: var(--bg);
+    }
+
+    .page-header h1 {
+      color: var(--gold);
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .page-header p {
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    /* ===== Filters ===== */
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      padding: 20px;
+      background: var(--white);
+      box-shadow: 0 2px 10px var(--shadow);
+    }
+
+    .filter {
+      position: relative;
+    }
+
+    .filter select {
+      padding: 10px 15px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* ===== Product Grid ===== */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 20px;
+      padding: 30px 20px 50px;
+      background: var(--bg);
+    }
+
+    .product-card {
+      background: var(--white);
+      border-radius: 10px;
+      box-shadow: 0 2px 10px var(--shadow);
+      overflow: hidden;
+      transition: 0.3s;
+      text-align: center;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .product-card h3 {
+      font-size: 1rem;
+      color: var(--text);
+      margin: 10px 0 5px;
+    }
+
+    .price {
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .btn-view {
+      background: var(--gold);
+      color: var(--white);
+      border: none;
+      border-radius: 6px;
+      padding: 8px 15px;
+      margin-bottom: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-view:hover {
+      opacity: 0.9;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      background: var(--white);
+      padding: 20px;
+      text-align: center;
+      font-size: 0.85rem;
+      border-top: 1px solid #eee;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        background: var(--white);
+        position: absolute;
+        top: 60px;
+        right: 10px;
+        width: 180px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px var(--shadow);
+        padding: 15px;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .menu-icon {
+        display: inline-block;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 🟡 Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="assets/images/IMG-20251030-WA0017.jpg" alt="Soni Jewellers Logo" />
+      <span>Soni Jewellers</span>
+    </div>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html" class="active">Home</a>
+      <a href="catalogue.html">Catalogue</a>
+        <a href="products.html">Products</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="icons">
+      <i class="ri-search-line"></i>
+      <i class="ri-shopping-cart-2-line"></i>
+      <i class="ri-menu-3-line menu-icon" id="menuBtn"></i>
+    </div>
+  </header>
+
+  <!-- 🟡 Header -->
+  <section class="page-header">
+    <h1>Our Exclusive Jewellery Collection</h1>
+    <p>Explore the craftsmanship and beauty of gold, silver, and diamond jewellery.</p>
+  </section>
+
+  <!-- 🟡 Filters -->
+  <div class="filters">
+    <div class="filter">
+      <select>
+        <option>All Categories</option>
+        <option>Rings</option>
+        <option>Necklaces</option>
+        <option>Earrings</option>
+        <option>Bracelets</option>
+      </select>
+    </div>
+    <div class="filter">
+      <select>
+        <option>All Materials</option>
+        <option>Gold</option>
+        <option>Silver</option>
+        <option>Diamond</option>
+      </select>
+    </div>
+    <div class="filter">
+      <select>
+        <option>Sort by Price</option>
+        <option>Low to High</option>
+        <option>High to Low</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- 🟡 Product Grid -->
+  <section class="product-grid">
+    <div class="product-card">
+      <img src="assets/images/p1.jpg" alt="Gold Ring">
+      <h3>Gold Ring</h3>
+      <p class="price">₹24,999</p>
+      <button class="btn-view">View Details</button>
+    </div>
+
+    <div class="product-card">
+      <img src="assets/images/p2.jpg" alt="Diamond Necklace">
+      <h3>Diamond Necklace</h3>
+      <p class="price">₹74,999</p>
+      <button class="btn-view">View Details</button>
+    </div>
+
+    <div class="product-card">
+      <img src="assets/images/p3.jpg" alt="Earrings">
+      <h3>Gold Earrings</h3>
+      <p class="price">₹19,499</p>
+      <button class="btn-view">View Details</button>
+    </div>
+
+    <div class="product-card">
+      <img src="assets/images/p4.jpg" alt="Bracelet">
+      <h3>Gold Bracelet</h3>
+      <p class="price">₹34,999</p>
+      <button class="btn-view">View Details</button>
+    </div>
+  </section>
+
+  <!-- 🟡 Footer -->
+  <footer>
+    <p>© 2025 Soni Jewellers | Crafted with ❤️</p>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('active'));
+  </script>
+</body>
+</html>

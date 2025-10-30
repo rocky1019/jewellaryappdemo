@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | Soni Jewellers</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #d4af37;
+      --bg: #fffaf2;
+      --text: #222;
+      --border: #e4d6a7;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo img {
+      height: 40px;
+      border-radius: 50%;
+    }
+
+    .logo span {
+      font-weight: 600;
+      color: var(--gold);
+      font-size: 1.2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .nav-links a.active,
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .icons i {
+      font-size: 1.4rem;
+      margin-left: 15px;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    /* About Section */
+    .about {
+      padding: 60px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .about h1 {
+      font-size: 2.2rem;
+      color: var(--gold);
+      margin-bottom: 15px;
+    }
+
+    .about p {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #444;
+      margin-bottom: 25px;
+    }
+
+    .about img {
+      width: 100%;
+      max-width: 500px;
+      border-radius: 10px;
+      margin-top: 20px;
+      border: 2px solid var(--gold);
+    }
+
+    /* Contact Section */
+    .contact {
+      background: #fff;
+      padding: 50px 20px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+
+    .contact h2 {
+      color: var(--gold);
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+    }
+
+    .contact p {
+      font-size: 1rem;
+      color: #333;
+      margin: 5px 0;
+    }
+
+    .contact a {
+      color: var(--gold);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: #444;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .nav-links {
+        display: none;
+      }
+      .menu-icon {
+        display: inline-block;
+      }
+      .about h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 🟡 Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="assets/images/IMG-20251030-WA0017.jpg" alt="Soni Jewellers Logo" />
+      <span>Soni Jewellers</span>
+    </div>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="catalogue.html">Catalogue</a>
+      <a href="products.html">Products</a>
+      <a href="about.html" class="active">About</a>
+    </nav>
+
+    <div class="icons">
+      <i class="ri-search-line"></i>
+      <i class="ri-shopping-cart-2-line"></i>
+      <i class="ri-menu-3-line menu-icon" id="menuBtn"></i>
+    </div>
+  </header>
+
+  <!-- 🟡 About Section -->
+  <section class="about">
+    <h1>About Soni Jewellers</h1>
+    <p>
+      Established in 1990, <strong>Soni Jewellers</strong> has been a trusted name in fine jewellery for over three decades. 
+      We specialize in crafting exquisite gold, diamond, and silver pieces that blend traditional artistry with modern design. 
+      Every piece we create is a reflection of our commitment to quality, purity, and timeless beauty.
+    </p>
+    <p>
+      Our mission is to make every customer feel special with designs that speak elegance and luxury. 
+      Whether it's a wedding, celebration, or a simple expression of love — Soni Jewellers brings your story to life in gold.
+    </p>
+    <img src="assets/images/Screenshot 2025-10-30 224405.png" alt="Jewellery Crafting" />
+  </section>
+
+  <!-- 🟡 Contact Section -->
+  <section class="contact">
+    <h2>Contact Us</h2>
+    <p>📍 Shop No. 12, MG Road, Pune, Maharashtra</p>
+    <p>📞 <a href="tel:+919876543210">+91 98765 43210</a></p>
+    <p>📧 <a href="mailto:info@sonijewellers.com">info@sonijewellers.com</a></p>
+  </section>
+
+  <!-- 🟡 Footer -->
+  <footer>
+    <p>© 2025 Soni Jewellers | Crafted with ❤️</p>
+  </footer>
+  <script>
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
+
+  menuBtn.addEventListener("click", () => {
+    navLinks.style.display = navLinks.style.display === "flex" ? "none" : "flex";
+    navLinks.style.flexDirection = "column";
+    navLinks.style.background = "#fff";
+    navLinks.style.position = "absolute";
+    navLinks.style.top = "70px";
+    navLinks.style.right = "20px";
+    navLinks.style.padding = "10px 20px";
+    navLinks.style.border = "1px solid #e4d6a7";
+    navLinks.style.borderRadius = "10px";
+  });
+</script>
+
+</body>
+</html>
