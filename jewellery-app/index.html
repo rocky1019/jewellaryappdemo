@@ -8,7 +8,31 @@
   <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" />
   <script src="js/main.js" defer></script>
 </head>
+<style>
+  /* ===== Cart Popup ===== */
+.cart-popup {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: var(--gold);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  font-weight: 500;
+  display: none;
+  animation: fadeInOut 3s ease;
+  z-index: 999;
+}
 
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translateY(20px); }
+  10% { opacity: 1; transform: translateY(0); }
+  90% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(20px); }
+}
+
+</style>
 <body>
   <!-- 🟡 Navbar -->
   <header class="navbar">
@@ -24,11 +48,12 @@
       <a href="about.html">About</a>
     </nav>
 
-    <div class="icons">
-      <i class="ri-search-line"></i>
-      <i class="ri-shopping-cart-2-line"></i>
-      <i class="ri-menu-3-line menu-icon" id="menuBtn"></i>
-    </div>
+<div class="icons">
+  <i class="ri-whatsapp-line contact-icon"></i>
+  <i class="ri-shopping-cart-2-line cart-icon"></i>
+  <i class="ri-menu-3-line menu-icon" id="menuBtn"></i>
+</div>
+
   </header>
 
   <!-- 🟡 Hero Section (Illustration) -->
@@ -80,5 +105,26 @@
   <footer>
     <p>© 2025 Soni Jewellers | Crafted with ❤️</p>
   </footer>
+  <script>
+  // WhatsApp contact button
+  document.querySelector('.contact-icon').addEventListener('click', () => {
+    // Replace with your WhatsApp business/shop number
+    window.open('https://wa.me/918009726406', '_blank');
+  });
+</script>
+<!-- 🛒 Cart Alert Popup -->
+<div id="cartPopup" class="cart-popup">
+  <p>You don’t have anything in your cart yet.</p>
+</div>
+<script>
+  const cartIcon = document.querySelector('.cart-icon');
+  const cartPopup = document.getElementById('cartPopup');
+
+  cartIcon.addEventListener('click', () => {
+    cartPopup.style.display = 'block';
+    setTimeout(() => { cartPopup.style.display = 'none'; }, 3000);
+  });
+</script>
+
 </body>
 </html>

@@ -168,11 +168,11 @@
       <a href="about.html" class="active">About</a>
     </nav>
 
-    <div class="icons">
-      <i class="ri-search-line"></i>
-      <i class="ri-shopping-cart-2-line"></i>
-      <i class="ri-menu-3-line menu-icon" id="menuBtn"></i>
-    </div>
+<div class="icons">
+  <i class="ri-whatsapp-line contact-icon"></i>
+  <i class="ri-shopping-cart-2-line cart-icon"></i>
+  <i class="ri-menu-3-line menu-icon" id="menuBtn"></i>
+</div>
   </header>
 
   <!-- 🟡 About Section -->
@@ -193,9 +193,9 @@
   <!-- 🟡 Contact Section -->
   <section class="contact">
     <h2>Contact Us</h2>
-    <p>📍 Shop No. 12, MG Road, Pune, Maharashtra</p>
-    <p>📞 <a href="tel:+919876543210">+91 98765 43210</a></p>
-    <p>📧 <a href="mailto:info@sonijewellers.com">info@sonijewellers.com</a></p>
+    <p>📍 Ghosi Market Sultanpur, Mau</p>
+    <p>📞 <a href="tel:+918009726406">+91 8009726406</a></p>
+    <p>📧 <a href="mailto:jewellerysoni3@gmail.com">jewellerysoni3@gmail.com</a></p>
   </section>
 
   <!-- 🟡 Footer -->
@@ -218,6 +218,12 @@
     navLinks.style.borderRadius = "10px";
   });
 </script>
-
+  <script>
+  // WhatsApp contact button
+  document.querySelector('.contact-icon').addEventListener('click', () => {
+    // Replace with your WhatsApp business/shop number
+    window.open('https://wa.me/918009726406', '_blank');
+  });
+</script>
 </body>
 </html>

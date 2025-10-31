@@ -167,11 +167,11 @@
       <a href="about.html">About</a>
     </nav>
 
-    <div class="icons">
-      <i class="ri-search-line"></i>
-      <i class="ri-shopping-cart-2-line"></i>
-      <i class="ri-menu-3-line menu-icon" id="menuBtn"></i>
-    </div>
+<div class="icons">
+  <i class="ri-whatsapp-line contact-icon"></i>
+  <i class="ri-shopping-cart-2-line cart-icon"></i>
+  <i class="ri-menu-3-line menu-icon" id="menuBtn"></i>
+</div>
   </header>
 
   <!-- 🟡 Hero -->
@@ -223,28 +223,28 @@
       <img src="assets/images/3028714-High-jewellery-diamond-necklace.jpg" alt="Gold Necklace" />
       <h3>Diamond Gold Necklace</h3>
       <p class="price">₹72,499</p>
-      <a href="product.html" class="btn-view">View Details</a>
+      <a href="products.html" class="btn-view">View Details</a>
     </div>
 
     <div class="catalogue-card">
       <img src="assets/images/56376681bea0c4135a00f87520e9d02e.png" alt="Gold Ring" />
       <h3>Royal Gold Ring</h3>
       <p class="price">₹24,999</p>
-      <a href="product.html" class="btn-view">View Details</a>
+      <a href="products.html" class="btn-view">View Details</a>
     </div>
 
     <div class="catalogue-card">
       <img src="assets/images/71cl4-fHQ9L._AC_UY1100_.jpg" alt="Earrings" />
       <h3>Elegant Earrings</h3>
       <p class="price">₹18,499</p>
-      <a href="product.html" class="btn-view">View Details</a>
+      <a href="products.html" class="btn-view">View Details</a>
     </div>
 
     <div class="catalogue-card">
       <img src="assets/images/8uECPgLYax_20230125150344.jpg" alt="Bracelet" />
       <h3>Classic Gold Bracelet</h3>
       <p class="price">₹31,999</p>
-      <a href="product.html" class="btn-view">View Details</a>
+      <a href="products.html" class="btn-view">View Details</a>
     </div>
   </section>
 
@@ -262,6 +262,12 @@
     });
   }
 </script>
-
+  <script>
+  // WhatsApp contact button
+  document.querySelector('.contact-icon').addEventListener('click', () => {
+    // Replace with your WhatsApp business/shop number
+    window.open('https://wa.me/918009726406', '_blank');
+  });
+</script>
 </body>
 </html>
