@@ -202,7 +202,7 @@
       <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="user" />
       <div>
         <div class="name">Hi, Guest</div>
-        <a href="#">Login / Create Account</a>
+        <a href="onboarding.html">Login / Create Account</a>
       </div>
     </div>
   </section>
@@ -252,33 +252,48 @@
   </a>
 </div>
 
-  <div class="powered">
-    Powered By <br>
-    <span class="brand-gradient">Synth Studio</span>
-  </div>
+<!-- 🧭 Admin Button -->
+<button id="adminBtn" style="
+  display:none;
+  margin-top: 20px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 30px;
+  background: #800000;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+">Go to Admin Panel</button>
 
-  <!-- Bottom Nav (same links as other pages) -->
-  <nav class="bottom-nav" role="navigation">
-    <a href="index.html" class="nav-item" data-tab="home">
-      <i class="icon ri-home-5-line"></i>
-      <span>Home</span>
-    </a>
+<div class="powered">
+  Powered By <br>
+  <span class="brand-gradient">Synth Studio</span>
+</div>
 
-    <a href="search.html" class="nav-item" data-tab="search">
-      <i class="icon ri-search-line"></i>
-      <span>Search</span>
-    </a>
+<!-- Bottom Nav -->
+<nav class="bottom-nav" role="navigation">
+  <a href="index.html" class="nav-item" data-tab="home">
+    <i class="icon ri-home-5-line"></i>
+    <span>Home</span>
+  </a>
 
-    <a href="#" class="nav-item" data-tab="chat" onclick="openWhatsApp(event)">
-      <i class="icon ri-whatsapp-line"></i>
-      <span>Chat</span>
-    </a>
+  <a href="search.html" class="nav-item" data-tab="search">
+    <i class="icon ri-search-line"></i>
+    <span>Search</span>
+  </a>
 
-    <a href="profile.html" class="nav-item active" data-tab="profile">
-      <i class="icon ri-user-line"></i>
-      <span>Profile</span>
-    </a>
-  </nav>
+  <a href="#" class="nav-item" data-tab="chat" onclick="openWhatsApp(event)">
+    <i class="icon ri-whatsapp-line"></i>
+    <span>Chat</span>
+  </a>
+
+  <a href="profile.html" class="nav-item active" data-tab="profile">
+    <i class="icon ri-user-line"></i>
+    <span>Profile</span>
+  </a>
+</nav>
+
 
   <script>
     // WhatsApp redirect
@@ -287,5 +302,87 @@
       window.open("https://wa.me/918009726406", "_blank");
     }
   </script>
+ <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
+
+  // Firebase config
+  const firebaseConfig = {
+    apiKey: "AIzaSyBrHOD-qa8nnXBDqMBWtpMQ8wtXII_F-wU",
+    authDomain: "sonijewellersapp-5d80c.firebaseapp.com",
+    projectId: "sonijewellersapp-5d80c",
+    storageBucket: "sonijewellersapp-5d80c.firebasestorage.app",
+    messagingSenderId: "742309830546",
+    appId: "1:742309830546:web:088f71c01bdaa7d7c5eb4b",
+    measurementId: "G-GLQY4H7K8B"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  const nameElement = document.querySelector('.name');
+  const loginLink = document.querySelector('.profile-header a');
+  const profileSection = document.querySelector('.profile-section');
+  const adminBtn = document.getElementById("adminBtn");
+
+  // List of admin emails
+  const adminEmails = [
+  
+    "jewellerysoni3@gmail.com",
+    "atharvaaghav6@gmail.com"
+    
+  ];
+
+  // Auth state check
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      const displayName = user.displayName || user.email.split('@')[0];
+      nameElement.textContent = `Hi, ${displayName}`;
+      loginLink.style.display = "none";
+
+      // ✅ Show admin button only for admin users
+      if (adminEmails.includes(user.email)) {
+        adminBtn.style.display = "block";
+        adminBtn.onclick = () => {
+          window.location.href = "admin.html";
+        };
+      } else {
+        adminBtn.style.display = "none";
+      }
+
+      // ✅ Add Logout button if not already added
+      if (!document.querySelector('#logoutBtn')) {
+        const logoutBtn = document.createElement('button');
+        logoutBtn.textContent = "Logout";
+        logoutBtn.id = "logoutBtn";
+        logoutBtn.style.marginTop = "8px";
+        logoutBtn.style.padding = "8px 16px";
+        logoutBtn.style.borderRadius = "30px";
+        logoutBtn.style.border = "none";
+        logoutBtn.style.background = "#800000";
+        logoutBtn.style.color = "#fff";
+        logoutBtn.style.cursor = "pointer";
+        logoutBtn.style.fontWeight = "600";
+        logoutBtn.onclick = async () => {
+          await signOut(auth);
+          window.location.href = "login.html";
+        };
+        profileSection.querySelector('.profile-header div').appendChild(logoutBtn);
+      }
+
+    } else {
+      // If not logged in → redirect to login page
+      window.location.href = "login.html";
+    }
+  });
+
+  // ✅ WhatsApp redirect (unchanged)
+  window.openWhatsApp = function(event) {
+    event.preventDefault();
+    window.open("https://wa.me/918009726406", "_blank");
+  };
+</script>
+
+
 </body>
 </html>
