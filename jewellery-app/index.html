@@ -1,130 +1,560 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Soni Jewellers</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Soni Jewellers — Home</title>
   <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" />
-  <script src="js/main.js" defer></script>
+
+  <style>
+    :root{
+      --maroon:#5a0c0c;
+      --gold:#d4af37;
+      --bg:#fffaf2;
+      --muted:#666;
+      --card:#ffffff;
+      --soft-shadow: 0 6px 18px rgba(16,16,16,0.06);
+      --radius:14px;
+      --gap:16px;
+      --glass: rgba(255,255,255,0.75);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:#111;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* ===== Top Navbar ===== */
+    .topbar{
+      background:var(--maroon);
+      color:#fff;
+      padding: 12px 14px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      position:sticky;
+      top:0;
+      z-index:50;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .hamburger{
+      font-size:22px;
+      cursor:pointer;
+      width:36px;
+      height:36px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex:1;
+    }
+    .brand img.logo{
+      width:36px;
+      height:36px;
+      border-radius:50%;
+      object-fit:cover;
+      background:#fff;
+      padding:2px;
+    }
+    .brand .title{
+      font-weight:600;
+      font-size:1.05rem;
+      color:#fff;
+      white-space:nowrap;
+    }
+    .top-icons{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .top-icons i{font-size:20px; cursor:pointer; color:#fff;}
+    .top-icons i:hover{color:var(--gold)}
+
+    /* ===== Sidebar (drawer) ===== */
+    .drawer{
+      position:fixed;
+      top:0;
+      left: -320px;
+      width:320px;
+      height:100%;
+      background:#fff;
+      box-shadow: 8px 0 30px rgba(0,0,0,0.15);
+      z-index:80;
+      transition: left .28s cubic-bezier(.2,.9,.3,1);
+      overflow:auto;
+      padding:18px;
+      border-top-right-radius:16px;
+      border-bottom-right-radius:16px;
+    }
+    .drawer.open{ left:0 }
+    .drawer .profile{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:8px;
+      padding-bottom:12px;
+      border-bottom:1px solid #f2f2f2;
+    }
+    .drawer .profile .avatar{
+      width:56px; height:56px; border-radius:50%; background:linear-gradient(180deg,#ffdca1,#ffd47a);
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--maroon);
+    }
+    .drawer h3{ margin:0 0 8px 0; font-size:1.05rem; color:var(--maroon) }
+    .drawer p{ margin:0; color:var(--muted); font-size:.95rem}
+    .drawer .cat-list{ margin-top:18px; }
+    .drawer .cat-list .cat{
+      display:flex; align-items:center; gap:12px; padding:10px 6px; border-radius:10px; cursor:pointer;
+    }
+    .drawer .cat-list .cat:hover{background:#fafafa}
+    .drawer .cat-list img{ width:44px; height:44px; border-radius:8px; object-fit:cover; }
+
+    /* ===== Main Content Area ===== */
+    .container{ padding: 14px; padding-bottom: 120px; /* leave room for bottom nav */ max-width:1100px; margin:0 auto }
+
+    /* Category icons row */
+    .category-row{
+      display:flex;
+      gap:14px;
+      overflow-x:auto;
+      padding:6px 2px;
+      margin-bottom:12px;
+    }
+    .cat-pill{
+      min-width:78px;
+      flex:0 0 auto;
+      text-align:center;
+      background:transparent;
+    }
+    .cat-pill .img{
+      width:64px; height:64px; border-radius:14px; object-fit:cover; margin:0 auto; box-shadow:var(--soft-shadow); overflow:hidden;
+    }
+    .cat-pill p{ margin-top:8px; font-size:0.9rem; color:#111 }
+
+    /* Banner / Carousel */
+    .banner{
+      position:relative;
+      border-radius:14px;
+      overflow:hidden;
+      margin-bottom:18px;
+      background:#fff;
+      box-shadow: var(--soft-shadow);
+    }
+    .banner img{ width:100%; height:190px; object-fit:cover; display:block }
+    .dots{ display:flex; gap:8px; justify-content:center; padding:10px 0; }
+    .dot{ width:8px; height:8px; border-radius:50%; background:#ddd }
+    .dot.active{ background:var(--maroon) }
+
+    /* Metal Price */
+    .metal-row{ display:flex; gap:12px; margin:8px 0 18px; flex-wrap:wrap }
+    .metal-card{
+      background:#f4f3fb;
+      padding:16px;
+      border-radius:14px;
+      min-width:210px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.04);
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .metal-card h4{ margin:0; color:var(--maroon) }
+    .metal-card .price{ font-weight:700; color:var(--maroon); font-size:1.05rem }
+
+    /* Feature boxes */
+    .feature-row{ display:flex; gap:12px; margin:12px 0 18px; flex-wrap:wrap }
+    .feature{
+      flex:1 1 220px;
+      padding:16px;
+      border-radius:14px;
+      background:#fff;
+      box-shadow: var(--soft-shadow);
+      display:flex; justify-content:space-between; align-items:center; gap:12px;
+      min-height:96px;
+    }
+    .feature.light{ background: #eaf8ff }
+    .feature.pink{ background: #fdeef7 }
+
+    .feature h4{ margin:0; font-size:1rem; color:#111 }
+    .feature p{ margin:0; color:var(--muted); font-size:.9rem }
+
+    /* Section headings */
+    .section-head{ display:flex; align-items:center; justify-content:space-between; margin:8px 0; }
+    .section-head h3{ margin:0; font-size:1.05rem }
+    .see-more{ background:var(--maroon); color:#fff; width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer }
+
+    /* Horizontal product carousel */
+    .prod-row{ display:flex; gap:14px; overflow-x:auto; padding-bottom:8px; }
+    .prod-card{
+      flex:0 0 210px;
+      background:#fff;
+      border-radius:12px;
+      padding:10px;
+      box-shadow: var(--soft-shadow);
+      min-height:260px;
+    }
+    .prod-card img{ width:100%; height:150px; object-fit:cover; border-radius:8px }
+    .prod-card .meta{ padding-top:8px }
+    .prod-card .meta small{ color:var(--muted); display:block; margin-bottom:6px }
+    .prod-card .meta .g{ font-weight:600; color:#111 }
+
+    /* small arrows for desktop */
+    .carousel-controls{ display:none; gap:8px; align-items:center }
+    @media(min-width:900px){
+      .carousel-controls{ display:flex }
+    }
+
+    /* Bottom nav */
+    .bottom-nav{
+      position:fixed;
+      left:0; right:0; bottom:0;
+      background:#fff;
+      border-top: 1px solid #eee;
+      display:flex;
+      justify-content:space-around;
+      align-items:center;
+      padding:8px 6px;
+      z-index:60;
+      box-shadow: 0 -6px 18px rgba(0,0,0,0.06);
+    }
+    .bottom-nav .nav-item{ display:flex; flex-direction:column; align-items:center; gap:4px; font-size:12px; color:#666; text-decoration:none }
+    .bottom-nav .nav-item .icon{ font-size:20px }
+    .bottom-nav .nav-item.active{ color:var(--maroon); }
+    .bottom-nav .nav-item.active .icon{ color:var(--maroon) }
+
+    /* small touches */
+    h1,h2,h3,h4{ font-weight:600 }
+    .muted{ color:var(--muted) }
+
+    /* responsive tweaks */
+    @media(max-width:520px){
+      .banner img{ height:150px }
+      .prod-card{ flex:0 0 170px }
+      .metal-card{ min-width:160px }
+      .drawer{ width:86%; left:-86% }
+    }
+
+  </style>
 </head>
-<style>
-  /* ===== Cart Popup ===== */
-.cart-popup {
-  position: fixed;
-  bottom: 30px;
-  right: 30px;
-  background: var(--gold);
-  color: white;
-  padding: 12px 20px;
-  border-radius: 10px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-  font-weight: 500;
-  display: none;
-  animation: fadeInOut 3s ease;
-  z-index: 999;
-}
-
-@keyframes fadeInOut {
-  0% { opacity: 0; transform: translateY(20px); }
-  10% { opacity: 1; transform: translateY(0); }
-  90% { opacity: 1; transform: translateY(0); }
-  100% { opacity: 0; transform: translateY(20px); }
-}
-
-</style>
 <body>
-  <!-- 🟡 Navbar -->
-  <header class="navbar">
-    <div class="logo">
-      <img src="assets/images/IMG-20251030-WA0017.jpg" alt="Soni Jewellers Logo" />
-      <span>Soni Jewellers</span>
+
+  <!-- TOP NAV -->
+  <header class="topbar">
+    <div class="hamburger" id="menuBtn"><i class="ri-menu-3-line" style="color:#fff;font-size:22px"></i></div>
+    <div class="brand">
+      <img class="logo" src="assets/images/IMG-20251030-WA0017.jpg" alt="Soni Logo" onerror="this.src='https://via.placeholder.com/80x80/ffffff/000?text=S'">
+      <div class="title">Soni Jewellers</div>
     </div>
-
-    <nav class="nav-links" id="navLinks">
-      <a href="index.html" class="active">Home</a>
-      <a href="catalogue.html">Catalogue</a>
-        <a href="products.html">Products</a>
-      <a href="about.html">About</a>
-    </nav>
-
-<div class="icons">
-  <i class="ri-whatsapp-line contact-icon"></i>
-  <i class="ri-shopping-cart-2-line cart-icon"></i>
-  <i class="ri-menu-3-line menu-icon" id="menuBtn"></i>
-</div>
-
+    <div class="top-icons">
+      <i class="ri-heart-line" title="Wishlist"></i>
+      <i class="ri-shopping-bag-line" title="Orders"></i>
+      <i class="ri-shopping-cart-line" title="Cart"></i>
+    </div>
   </header>
 
-  <!-- 🟡 Hero Section (Illustration) -->
-  <section class="hero">
-    <div class="hero-text">
-      <h1>Elegance That Speaks Gold</h1>
-      <p>Discover timeless jewellery crafted with unmatched craftsmanship and purity.</p>
-      <a href="catalogue.html" class="btn-gold">Explore Collection</a>
-    </div>
-    <div class="hero-image">
-      <img src="assets/images/Screenshot 2025-10-30 224405.png" alt="Jewellery Illustration" />
-    </div>
-  </section>
-
-  
-
-  <!-- 🟡 Featured Products -->
-  <section class="featured">
-    <h2>Featured Jewellery</h2>
-    <div class="product-grid">
-      <div class="product-card">
-        <img src="assets/images/56376681bea0c4135a00f87520e9d02e.png" alt="Gold Ring" />
-        <h3>Royal Gold Ring</h3>
-        <p class="price">₹25,999</p>
-      </div>
-      <div class="product-card">
-        <img src="assets/images/3028714-High-jewellery-diamond-necklace.jpg" alt="Diamond Necklace" />
-        <h3>Diamond Set</h3>
-        <p class="price">₹75,499</p>
-      </div>
-      <div class="product-card">
-        <img src="assets/images/71cl4-fHQ9L._AC_UY1100_.jpg" alt="Earrings" />
-        <h3>Golden Earrings</h3>
-        <p class="price">₹18,999</p>
+  <!-- SIDEBAR DRAWER -->
+  <aside class="drawer" id="drawer">
+    <div class="profile">
+      <div class="avatar">SJ</div>
+      <div>
+        <h3>Welcome</h3>
+        <p class="muted">Sign in to access wishlist & orders</p>
       </div>
     </div>
-  </section>
 
-  <!-- 🟡 About -->
-  <section class="about-brand">
-    <h2>Why Choose Soni Jewellers</h2>
-    <p>
-      Trusted since 1990, Soni Jewellers offers handcrafted gold and diamond jewellery
-      with certified authenticity, elegant design, and timeless beauty.
-    </p>
-  </section>
+    <div class="cat-list">
+      <h4>Categories & Sub Categories</h4>
 
-  <!-- 🟡 Footer -->
-  <footer>
-    <p>© 2025 Soni Jewellers | Crafted with ❤️</p>
-  </footer>
-  <script>
-  // WhatsApp contact button
-  document.querySelector('.contact-icon').addEventListener('click', () => {
-    // Replace with your WhatsApp business/shop number
-    window.open('https://wa.me/918009726406', '_blank');
-  });
-</script>
-<!-- 🛒 Cart Alert Popup -->
-<div id="cartPopup" class="cart-popup">
-  <p>You don’t have anything in your cart yet.</p>
+      <div class="cat" onclick="toggleCat(this)">
+        <img src="https://via.placeholder.com/80x80/ffd6d6/000?text=B" alt="">
+        <div>
+          <div style="font-weight:600">Gold Jewellery</div>
+          <small class="muted">View subcategories</small>
+        </div>
+        <div style="margin-left:auto;color:var(--muted)">+</div>
+      </div>
+
+      <div class="cat" onclick="toggleCat(this)">
+        <img src="https://via.placeholder.com/80x80/fff0d6/000?text=C" alt="">
+        <div>
+          <div style="font-weight:600">Gold Coins</div>
+          <small class="muted">Coins & bars</small>
+        </div>
+        <div style="margin-left:auto;color:var(--muted)">+</div>
+      </div>
+
+      <div class="cat" onclick="toggleCat(this)">
+        <img src="https://via.placeholder.com/80x80/e7f0ff/000?text=S" alt="">
+        <div>
+          <div style="font-weight:600">Silver Jewellery</div>
+          <small class="muted">Rings, Chains</small>
+        </div>
+        <div style="margin-left:auto;color:var(--muted)">+</div>
+      </div>
+
+      <div style="height:40px"></div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="container">
+
+    <!-- categories row -->
+    <div class="category-row" aria-hidden="false">
+      <div class="cat-pill">
+        <div class="img" style="background:#fff"><img src="assets/images/bagles.png" style="width:100%;height:100%;object-fit:cover;border-radius:12px" alt=""></div>
+        <p>Bangles</p>
+      </div>
+
+      <div class="cat-pill">
+        <div class="img" style="background:#fff"><img src="assets/images/earring.png" style="width:100%;height:100%;object-fit:cover;border-radius:12px" alt=""></div>
+        <p>Earrings</p>
+      </div>
+
+      <div class="cat-pill">
+        <div class="img" style="background:#fff"><img src="assets/images/chain.png" style="width:100%;height:100%;object-fit:cover;border-radius:12px" alt=""></div>
+        <p>Chain</p>
+      </div>
+
+      <div class="cat-pill">
+        <div class="img" style="background:#f3f0ff"><img src="assets/images/more.png" style="width:100%;height:100%;object-fit:cover;border-radius:12px" alt=""></div>
+        <p>More</p>
+      </div>
+    </div>
+
+<!-- banner -->
+<div class="banner" id="banner">
+  <img src="assets/images/banner2.png" alt="banner" id="bannerImg">
 </div>
-<script>
-  const cartIcon = document.querySelector('.cart-icon');
-  const cartPopup = document.getElementById('cartPopup');
 
-  cartIcon.addEventListener('click', () => {
-    cartPopup.style.display = 'block';
-    setTimeout(() => { cartPopup.style.display = 'none'; }, 3000);
+
+    <!-- metal price -->
+    <div class="metal-row">
+      <div class="metal-card">
+        <h4>Gold</h4>
+        <div style="font-size:.9rem;color:var(--muted)">22K (916)</div>
+        <div class="price">₹11,102.00</div>
+        <div class="muted">+ 3% GST applicable</div>
+        <small class="muted">Update on Oct 31 2025, 1:12 PM</small>
+      </div>
+
+      <div class="metal-card" style="background:#fff7e6">
+        <h4>Silver</h4>
+        <div style="font-size:.9rem;color:var(--muted)">999 (silver)</div>
+        <div class="price">₹94.00</div>
+        <div class="muted">per gram</div>
+      </div>
+    </div>
+
+    <!-- features -->
+    <div class="feature-row">
+      <div class="feature light">
+        <div>
+          <h4>Installment Plan</h4>
+          <p>Join monthly installment plans</p>
+        </div>
+        <div style="font-size:28px;color:var(--maroon)">₹</div>
+      </div>
+
+      <div class="feature pink">
+        <div>
+          <h4>Custom Orders</h4>
+          <p>Easily manage your custom orders</p>
+        </div>
+        <div style="font-size:28px;color:var(--maroon)">⚙️</div>
+      </div>
+    </div>
+
+    <!-- Top Trending -->
+    <div class="section-head">
+      <h3>Top Trending</h3>
+      <div class="carousel-controls">
+        <button class="see-more" onclick="scrollLeft('.top-trending')"><i class="ri-arrow-left-s-line" style="font-size:20px;color:#fff"></i></button>
+        <button class="see-more" onclick="scrollRight('.top-trending')"><i class="ri-arrow-right-s-line" style="font-size:20px;color:#fff"></i></button>
+      </div>
+    </div>
+
+    <div class="prod-row top-trending">
+      <!-- product example card -->
+      <div class="prod-card">
+        <img src="assets/images/placeholder.jpg" alt="">
+        <div class="meta">
+          <small>GMS 2396</small>
+          <div class="g">29.060 Grams - 22K (916)</div>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <img src="assets/images/placeholder.jpg" alt="">
+        <div class="meta">
+          <small>Ghr 1630</small>
+          <div class="g">7.900 Grams - 22K (916)</div>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <img src="assets/images/placeholder.jpg" alt="">
+        <div class="meta">
+          <small>Gag 111</small>
+          <div class="g">3.060 Grams - 22K (916)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- New Arrival -->
+    <div class="section-head" style="margin-top:18px">
+      <h3>New Arrival</h3>
+      <div class="carousel-controls">
+        <button class="see-more" onclick="scrollLeft('.new-arrival')"><i class="ri-arrow-left-s-line" style="font-size:20px;color:#fff"></i></button>
+        <button class="see-more" onclick="scrollRight('.new-arrival')"><i class="ri-arrow-right-s-line" style="font-size:20px;color:#fff"></i></button>
+      </div>
+    </div>
+
+    <div class="prod-row new-arrival">
+      <div class="prod-card">
+        <img src="assets/images/placeholder.jpg" alt="">
+        <div class="meta">
+          <small>GBR 648</small>
+          <div class="g">8.260 Grams - 22K (916)</div>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <img src="assets/images/placeholder.jpg" alt="">
+        <div class="meta">
+          <small>GBR 647</small>
+          <div class="g">8.220 Grams - 22K (916)</div>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <img src="assets/images/placeholder.jpg" alt="">
+        <div class="meta">
+          <small>NEW 301</small>
+          <div class="g">6.540 Grams - 22K (916)</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- CART ALERT PLACEHOLDER (optional) -->
+  <div id="cartPopup" style="display:none;position:fixed;bottom:90px;right:18px;background:var(--gold);color:#fff;padding:12px 16px;border-radius:10px;z-index:90;box-shadow:0 8px 20px rgba(0,0,0,0.12)">
+    You don't have anything in your cart yet.
+  </div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav" role="navigation">
+  <a href="index.html" class="nav-item" data-tab="home">
+    <i class="icon ri-home-5-line"></i>
+    <span>Home</span>
+  </a>
+
+  <a href="search.html" class="nav-item" data-tab="search">
+    <i class="icon ri-search-line"></i>
+    <span>Search</span>
+  </a>
+
+  <a href="#" class="nav-item" data-tab="chat" onclick="openWhatsApp(event)">
+    <i class="icon ri-whatsapp-line"></i>
+    <span>Chat</span>
+  </a>
+
+  <a href="profile.html" class="nav-item" data-tab="profile">
+    <i class="icon ri-user-line"></i>
+    <span>Profile</span>
+  </a>
+</nav>
+
+<script>
+  // Function to open WhatsApp with demo number
+  function openWhatsApp(event) {
+    event.preventDefault();
+    window.open("https://wa.me/918009726406", "_blank"); // demo number
+  }
+
+  // Highlight active tab
+  function activateTab(event) {
+    // ✅ Do NOT prevent default navigation here
+    document.querySelectorAll(".bottom-nav .nav-item").forEach(item => {
+      item.classList.remove("active");
+    });
+    event.currentTarget.classList.add("active");
+  }
+
+  // Keep active tab highlighted on page load
+  const currentPage = window.location.pathname.split("/").pop();
+  document.querySelectorAll(".bottom-nav .nav-item").forEach(item => {
+    const href = item.getAttribute("href");
+    if (href === currentPage) item.classList.add("active");
   });
 </script>
+
+
+  <script>
+    // Drawer toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const drawer = document.getElementById('drawer');
+    menuBtn.addEventListener('click', () => {
+      drawer.classList.toggle('open');
+    });
+
+    // Close drawer when clicking outside on wide screens
+    window.addEventListener('click', (e) => {
+      if (!drawer.contains(e.target) && !menuBtn.contains(e.target)) {
+        drawer.classList.remove('open');
+      }
+    });
+
+    
+
+    // Bottom nav interactions
+    function activateTab(e){
+      e.preventDefault();
+      document.querySelectorAll('.bottom-nav .nav-item').forEach(i=>i.classList.remove('active'));
+      e.currentTarget.classList.add('active');
+      // placeholder: we keep home content for now
+    }
+
+    // WhatsApp chat (placeholder number)
+    function openWhatsApp(e){
+      e.preventDefault();
+      // placeholder number: update later
+      const number = '919812345678';
+      const text = encodeURIComponent("Hello! I'm contacting from Soni Jewellers website.");
+      window.open(`https://wa.me/${number}?text=${text}`, "_blank");
+    }
+
+    // Cart icon popup (topbar cart)
+    document.querySelectorAll('.ri-shopping-cart-line, .ri-shopping-cart-2-line').forEach(icon=>{
+      icon.addEventListener('click', ()=>{
+        const p = document.getElementById('cartPopup');
+        p.style.display='block';
+        setTimeout(()=>p.style.display='none', 3000);
+      });
+    });
+
+    // Drawer category toggle (example)
+    function toggleCat(el){
+      // this is a simple toggle demo; you can replace with real subcategory rendering
+      if(el.classList.contains('expanded')){
+        el.classList.remove('expanded');
+        el.querySelector('div:last-child').textContent = '+';
+      } else {
+        el.classList.add('expanded');
+        el.querySelector('div:last-child').textContent = '-';
+      }
+    }
+
+    // Prevent drawer closing while interacting on mobile (optional)
+    drawer.addEventListener('click', e => e.stopPropagation());
+  </script>
 
 </body>
 </html>
